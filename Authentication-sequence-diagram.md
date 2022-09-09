@@ -1,3 +1,49 @@
 ## Sequence diagram of authentications presents in k.LAB
+```mermaid
+sequenceDiagram
+    participant Node
+    note left of Node: Multiple instances
+    Node->>+Hub: Node certificate
+    Hub->>Hub: Check from Mongo
+    Hub->>Hub: Update Node status
+    Hub-->>-Node: NodeAuthenticationResponse
+    note left of Node: Get groups and JWT public token and store it
+    participant Hub
+    
+    actor Engine
+    Engine->>+Hub: Send certificate
+    Hub-->>Hub: Authenticate LDAP
+    Hub-->>-Engine: Nodes list
+    note right of Engine: Get the token for nodes
+    Engine->>+Node: Capabilities with AUTHENTICATION
+    Node->>Node: Check AUTHENTICATION token
+    Node-->-Engine: Capabilities
 
-[![](https://mermaid.ink/img/pako:eNq1VV1v2jAU_SuWXwcVoVBYHioxWq2dWjoV2KQpLybcBKvBzmxnXYv477uOCYlhtNrD8hAl18fn3nM_7A2N5RJoSDX8LEDEcMVZqtg6EgSfnCnDY54zYcgEcc4qpAGSQWKITEpzSO6LzPA8A8KFNgxptIPa1fbl5YebYhGWPyQGpEx4zMyODZcQUQLGK4ifSKLkmtxLkcojwDxf4j5HhH5MoWsIYtouGPseFWYFwlg_XIpH0LkU-nT8n8GQVMki14SJJfnyfUbyYpHxmBj5BKI0aiMVCjTHqUH3zujeLEYkuRYpFzuP7nufiCkg3V8TUQlthA_k7mr01dfp-JxSTTKuTUOZ4umqlFahrDik20lJMDZh9x2G5jIxZjlb8IwbjszP3KzIaD67uZ7Mbsej2e3DxKvrbktZNh_mnDXA7TrqpotINHM216Dcv8yx4-CZFHuLfex6nUWeiiKvF5uNpMAmLsc8c5GWJNiZrqmuPvlbbD4tb0i-gXIFwY4ha8azE46buFNcI_1UZjpnWj9LheW2IXkbPE6rtcIeSmo3NVVa6qZAke7DI7yTmOyjAXqnr1zs90ywFLOnZMIz8Cv0CGvssWZvNy3vdLjfns2NKK8Gk5T9AncMjB8m0_ndP8-HT_32lPjYN2flUOp_n5iDFHlzU583Vd19dKMBvLjbVZln9ckGWu9bc8fmk6GRtugaFI7FEm-LjcVGFDO1hoiG-LmEhOElENFIbBFalCf19ZJj09AwYZmGFmWFkdMXEdPQqAIq0O7G2aPwSP0hpfdPww39TcP2YHg26PaG3aB30e-c9zpBi76guX-B5n436A_OgyAYXgTbFn0tKYKz3nA47HYGg-B88LHf6fa3fwDlBzmW)](https://mermaid.live/edit#pako:eNq1VV1v2jAU_SuWXwcVoVBYHioxWq2dWjoV2KQpLybcBKvBzmxnXYv477uOCYlhtNrD8hAl18fn3nM_7A2N5RJoSDX8LEDEcMVZqtg6EgSfnCnDY54zYcgEcc4qpAGSQWKITEpzSO6LzPA8A8KFNgxptIPa1fbl5YebYhGWPyQGpEx4zMyODZcQUQLGK4ifSKLkmtxLkcojwDxf4j5HhH5MoWsIYtouGPseFWYFwlg_XIpH0LkU-nT8n8GQVMki14SJJfnyfUbyYpHxmBj5BKI0aiMVCjTHqUH3zujeLEYkuRYpFzuP7nufiCkg3V8TUQlthA_k7mr01dfp-JxSTTKuTUOZ4umqlFahrDik20lJMDZh9x2G5jIxZjlb8IwbjszP3KzIaD67uZ7Mbsej2e3DxKvrbktZNh_mnDXA7TrqpotINHM216Dcv8yx4-CZFHuLfex6nUWeiiKvF5uNpMAmLsc8c5GWJNiZrqmuPvlbbD4tb0i-gXIFwY4ha8azE46buFNcI_1UZjpnWj9LheW2IXkbPE6rtcIeSmo3NVVa6qZAke7DI7yTmOyjAXqnr1zs90ywFLOnZMIz8Cv0CGvssWZvNy3vdLjfns2NKK8Gk5T9AncMjB8m0_ndP8-HT_32lPjYN2flUOp_n5iDFHlzU583Vd19dKMBvLjbVZln9ckGWu9bc8fmk6GRtugaFI7FEm-LjcVGFDO1hoiG-LmEhOElENFIbBFalCf19ZJj09AwYZmGFmWFkdMXEdPQqAIq0O7G2aPwSP0hpfdPww39TcP2YHg26PaG3aB30e-c9zpBi76guX-B5n436A_OgyAYXgTbFn0tKYKz3nA47HYGg-B88LHf6fa3fwDlBzmW)
+    actor User
+    opt New user
+        User->>+Hub: Signup
+        Hub->>Hub: Create pending user in MongoDB
+        Hub-->>-User: Verification mail
+        User->>+Hub: Verification
+        Hub-->>-User: Ask for password creation
+        User->>+Hub: New password
+        Hub->>-Hub: Create user in LDAP
+    end
+    User->>+Hub: Login
+    Hub->>Hub: Authenticate LDAP
+    Hub-->>-User: Manage profile
+
+    actor RemoteEngine
+    RemoteEngine->>+Hub: Send certificate
+    note right of RemoteEngine: Certificate gave from CONSUL
+    Hub-->>Hub: Authenticate LDAP
+    Hub-->>-RemoteEngine: Nodes list
+    note right of RemoteEngine: Get the token for nodes
+    RemoteEngine->>+Node: Capabilities with AUTHENTICATION
+    Node->>Node: Check AUTHENTICATION token
+    Node-->-RemoteEngine: Capabilities
+    
+    User->>+RemoteEngine: Login
+    RemoteEngine-->-User: Token and session
+    User->>RemoteEngine: Use
+```
