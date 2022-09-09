@@ -15,8 +15,9 @@ sequenceDiagram
     Hub-->>Hub: Authenticate LDAP
     Hub-->>-Engine: Nodes list
     note right of Engine: Get the token for nodes
-    Engine->>+Node: Capabilities with AUTHENTICATION
-    Node->>Node: Check AUTHENTICATION token
+    Engine->>+Node: Capabilities with AUTHENTICATION header
+    Node->>Node: Check AUTHENTICATION header
+    note left of Node: Checked using JWT token
     Node-->-Engine: Capabilities
 
     actor User
@@ -39,8 +40,9 @@ sequenceDiagram
     Hub-->>Hub: Authenticate LDAP
     Hub-->>-RemoteEngine: Nodes list
     note right of RemoteEngine: Get the token for nodes
-    RemoteEngine->>+Node: Capabilities with AUTHENTICATION
-    Node->>Node: Check AUTHENTICATION token
+    RemoteEngine->>+Node: Capabilities with AUTHENTICATION header
+    Node->>Node: Check AUTHENTICATION header
+    note left of Node: Checked using JWT token
     Node-->-RemoteEngine: Capabilities
     
     User->>+RemoteEngine: Login
