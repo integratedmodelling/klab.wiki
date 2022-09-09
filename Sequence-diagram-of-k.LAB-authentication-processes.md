@@ -1,4 +1,4 @@
-## Sequence diagram of authentications presents in k.LAB
+## Sequence diagram of k.LAB authentication processes
 ```mermaid
 sequenceDiagram
     participant Node
