@@ -45,5 +45,6 @@ sequenceDiagram
     
     User->>+RemoteEngine: Login
     RemoteEngine-->-User: Token and session
-    User->>RemoteEngine: Use
+    User-)RemoteEngine: Use
+    User-xRemoteEngine: Logout
 ```
