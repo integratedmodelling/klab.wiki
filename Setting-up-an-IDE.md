@@ -12,3 +12,19 @@ Download the following plugins from the Eclipse marketplace:
 - Eclipse Nebula Incubation Widgets
 - Eclipse Nebula Stable Widgets
 
+### Modify the API baseline error
+After importing the project, the IDE will complain about an error regarding the API baseline.
+
+Despite being marked as an error, this issue does not affect the project. Therefore, the severity can be safely lowered to a warning.
+Right click on the error and select "Quick fix".
+
+![Error API baseline](https://user-images.githubusercontent.com/88722294/215715274-8ba43307-5586-4653-be20-22de5df0d311.png)
+
+On the next window, select "Configure API problem severity" and "Finish".
+
+![Quick fix](https://user-images.githubusercontent.com/88722294/215715326-e94f8f86-d51b-4d44-a661-ab89ae04c9e5.png)
+
+At the new window, modify the "Missing API baseline" level to "Warning". Apply changes and recompile.
+
+![API baseline](https://user-images.githubusercontent.com/88722294/215731432-5a3338f9-a40e-40bf-b577-f729a5ac976e.png)
+
