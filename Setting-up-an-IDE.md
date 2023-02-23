@@ -1,23 +1,59 @@
 This wiki page contains information needed to set up the recommended IDE for the k.LAB project.
 
+The strategy is to build the project via command line with Maven and then import it into Eclipse
+
 # Requirements
-- [OpenJDK](https://openjdk.org/projects/jdk/) 11 or more.
+- OpenJDK 16 - You can download a copy of the JDK from: https://jdk.java.net/archive/
+- Git - https://github.com/git-guides/install-git
+- Apache Maven - https://maven.apache.org/
+
 
 # Installation steps
 
-## Download Eclipse IDE
-Download [Eclipse IDE for Java and DSL Developers, version 2022-03](https://www.eclipse.org/downloads/packages/release/2022-03/r/eclipse-ide-java-and-dsl-developers) and install it.
+## Clone and build the project
 
-This tutorial will assume that the user has downloaded the recommended version.
-Errors caused by alternative IDEs or versions are not covered in this tutorial.
+You need to installing Java and Maven. Make sure `JAVA_HOME` and `MAVEN_HOME` environment variables are properly configured, and `$JAVA_HOME/bin` and `$MAVEN_HOME/bin` folders are parth of your `PATH`
+
+```
+$ git clone git@github.com:integratedmodelling/klab.git
+$ cd klab
+$ MAVEN_OPTS="--illegal-access=permit" mvn clean install -DskipTests
+```
+
+
+
+## Download Eclipse IDE
+Download [Eclipse IDE for Java and DSL Developers, version 2022-06](https://www.eclipse.org/downloads/packages/release/2022-06/r) and install it.
+
+This tutorial will assume that the user has downloaded the recommended version. Errors caused by alternative IDEs or versions are not covered in this tutorial.
+
+## Disable build automatically
+
+⚠️ **This is an important step** ⚠️ 
+
+After the initial startup and before any other step, you **must** disable _Build Automatically_ option.
+
+![build](https://user-images.githubusercontent.com/178474/220865572-85d6339e-62de-47dc-838f-40ecf3266f4b.png)
+
+
 
 ## Install the plugins
-Download the following plugins from the Eclipse marketplace:
+Download the following plugins from the Eclipse marketplace.
+
+Go to menu option `Help` > `Eclipse Marketplace...` and search and install for the following plugins:
+
 - Groovy Development Tools
 - Eclipse Nebula Incubation Widgets
 - Eclipse Nebula Stable Widgets
 
+## Import the project
+
+After installing the required plugins and restart Eclipse. You can import the built project into your workspace.
+
+See: [Importing existing projects](https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Ftasks%2Ftasks-importproject.htm) from Eclipse documentation.
+
 # Configuration
+
 ## Modify the API baseline error
 After importing the project, the IDE might complain about an error regarding the API baseline.
 
