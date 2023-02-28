@@ -12,7 +12,7 @@ The strategy is to build the project via command line with Maven and then import
 
 ## Clone and build the project
 
-You need to installing Java and Maven. Make sure `JAVA_HOME` and `MAVEN_HOME` environment variables are properly configured, and `$JAVA_HOME/bin` and `$MAVEN_HOME/bin` folders are parth of your `PATH`
+You need to install Java and Maven. Make sure `JAVA_HOME` and `MAVEN_HOME` environment variables are properly configured, and `$JAVA_HOME/bin` and `$MAVEN_HOME/bin` folders are part of your `PATH`
 
 ```
 $ git clone git@github.com:integratedmodelling/klab.git
