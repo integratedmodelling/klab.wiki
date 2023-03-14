@@ -74,3 +74,15 @@ At the new window, modify the "Missing API baseline" level to "Warning". Apply c
 The project is ready to work with Java 11. The compiler compliance level con be seen at the "Preferences" menu. Go to "Java"->"Compiler" to see the options for the compiler version.
 
 ![Java 11](https://user-images.githubusercontent.com/88722294/215740934-3fd985f8-3ede-4999-aeb0-bc74dcbb2c44.png)
+
+## Modify the JRE definition for the project
+By default, Eclipse uses its own JRE, which causes some compatibility issues at the k.LAB projects. To modify the default JRE definition go to the "Preferences" menu. Then, "Java"->"Installed JREs".
+
+![Installed JREs before](https://user-images.githubusercontent.com/88722294/224941972-0b4903af-b740-452c-b706-5100bbf50862.png)
+
+In this screen, select "Add.." and include OpenJDK 16 (see the section about requirement) to the build path.
+
+![Add JDK](https://user-images.githubusercontent.com/88722294/224940492-5df09da7-7049-41b3-b32c-e69592d85d6a.png)
+
+Select the new JDK as the default definition, save and close. 
+![Installed JREs after](https://user-images.githubusercontent.com/88722294/224943272-161dbbbf-7bc7-4112-a837-45d1da2c65fe.png)
