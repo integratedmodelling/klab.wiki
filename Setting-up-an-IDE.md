@@ -7,6 +7,30 @@ The strategy is to build the project via command line with Maven and then import
 - Git - https://github.com/git-guides/install-git
 - Apache Maven - https://maven.apache.org/
 
+## How to install Java
+Go to the [OpenJDK repository](https://jdk.java.net/archive/) and download the latest version for Java 16 (currently, 16.0.2).
+
+### For Linux systems
+Choose where do you want to install Java. For example, `/usr/java`.
+
+Extract the downloaded `.tar.gz` file (`tar xvf`) and move its content to that directory.
+
+Check if Java JDK 16 is installed by running `java --version`.
+If not, run `update-alternatives --config java` and choose the correct version.
+
+### For Windows systems
+Choose where do you want to install Java. For example, `C:\Program Files\Java`.
+
+Unzip the downloaded file and move its content there.
+
+#### Update the `PATH` and `JAVA_HOME` variables
+In the _Control Panel_ go to _System_, click _Advanced_ and then _System Variables_.
+
+Create a new _System Variable_ named `JAVA_HOME`. Use the path to the Java folder as the variable name. 
+
+Add `%JAVA_HOME%\bin` to the Path.
+
+Apply the changes. Check the Java version in the command line by running `java --version`.
 
 # Installation steps
 
