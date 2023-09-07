@@ -48,6 +48,7 @@ $ MAVEN_OPTS="--illegal-access=permit" mvn clean install -DskipTests
 
 ## Download Eclipse IDE
 Download [Eclipse IDE for Java and DSL Developers, version 2022-06](https://www.eclipse.org/downloads/packages/release/2022-06/r) and install it.
+_Be sure to download the **JAVA and DSL Developers** package, the 5th in the list_
 
 This tutorial will assume that the user has downloaded the recommended version. Errors caused by alternative IDEs or versions are not covered in this tutorial.
 
