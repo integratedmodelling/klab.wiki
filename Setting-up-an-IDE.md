@@ -32,6 +32,22 @@ Add `%JAVA_HOME%\bin` to the Path.
 
 Apply the changes. Check the Java version in the command line by running `java --version`.
 
+## How to install Maven 
+Go to the [Maven repository](https://maven.apache.org/download.cgi) and download the latest version for Maven (currently, 3.9.5).
+
+### For Linux systems
+Choose where you want to install Maven. For example to, `/usr/`.
+
+Extract the downloaded `.tar.gz` file (`tar xvf`) and move its content to that directory.
+
+Set `MAVEN_HOME` and update your `PATH` variable, e.g. by inserting the following lines in your .profile
+
+```
+MAVEN_HOME='/usr/apache-maven-3.9.5'
+PATH="$MAVEN_HOME/bin:$PATH"
+export PATH
+```
+
 # Installation steps
 
 ## Clone and build the project
