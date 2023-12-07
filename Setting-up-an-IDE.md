@@ -3,19 +3,19 @@ This wiki page contains information needed to set up the recommended IDE for the
 The strategy is to build the project via command line with Maven and then import it into Eclipse
 
 # Requirements
-- OpenJDK 16 - You can download a copy of the JDK from: https://jdk.java.net/archive/
+- OpenJDK 17 - You can download a copy of the JDK from: https://adoptium.net/temurin/releases/
 - Git - https://github.com/git-guides/install-git
 - Apache Maven - https://maven.apache.org/
 
 ## How to install Java
-Go to the [OpenJDK repository](https://jdk.java.net/archive/) and download the latest version for Java 16 (currently, 16.0.2).
+Go to the [Eclipse Temurin](https://adoptium.net/temurin/releases/) and download the latest version for Java 17 (currently, 17.0.9).
 
 ### For Linux systems
 Choose where do you want to install Java. For example, `/usr/java`.
 
 Extract the downloaded `.tar.gz` file (`tar xvf`) and move its content to that directory.
 
-Check if Java JDK 16 is installed by running `java --version`.
+Check if Java JDK 17 is installed by running `java --version`.
 If not, run `update-alternatives --config java` and choose the correct version.
 
 ### For Windows systems
@@ -33,7 +33,7 @@ Add `%JAVA_HOME%\bin` to the Path.
 Apply the changes. Check the Java version in the command line by running `java --version`.
 
 ## How to install Maven 
-Go to the [Maven repository](https://maven.apache.org/download.cgi) and download the latest version for Maven (currently, 3.9.5).
+Go to the [Maven repository](https://maven.apache.org/download.cgi) and download the latest version for Maven (currently, 3.9.6).
 
 ### For Linux systems
 Choose where you want to install Maven. For example to, `/usr/`.
@@ -57,13 +57,13 @@ You need to install Java and Maven. Make sure `JAVA_HOME` and `MAVEN_HOME` envir
 ```
 $ git clone git@github.com:integratedmodelling/klab.git
 $ cd klab
-$ MAVEN_OPTS="--illegal-access=permit" mvn clean install -DskipTests
+$ MAVEN_OPTS="-Xmx2g" mvn clean install -DskipTests
 ```
 
 
 
 ## Download Eclipse IDE
-Download [Eclipse IDE for Java and DSL Developers, version 2022-06](https://www.eclipse.org/downloads/packages/release/2022-06/r) and install it.  
+Download [Eclipse IDE for Java and DSL Developers, version 2022-09](https://www.eclipse.org/downloads/packages/release/2022-09/r) and install it.  
 _Be sure to download the **JAVA and DSL Developers** package, the 5th in the list_
 
 This tutorial will assume that the user has downloaded the recommended version. Errors caused by alternative IDEs or versions are not covered in this tutorial.
@@ -119,11 +119,12 @@ The project is ready to work with Java 11. The compiler compliance level con be 
 ## Modify the JRE definition for the project
 By default, Eclipse uses its own JRE, which causes some compatibility issues at the k.LAB projects. To modify the default JRE definition go to the "Preferences" menu. Then, "Java"->"Installed JREs".
 
-![Installed JREs before](https://user-images.githubusercontent.com/88722294/224941972-0b4903af-b740-452c-b706-5100bbf50862.png)
+[TODO - Update image]
 
-In this screen, select "Add.." and include OpenJDK 16 (see the section about requirement) to the build path.
+In this screen, select "Add.." and include OpenJDK 17 (see the section about requirement) to the build path.
 
-![Add JDK](https://user-images.githubusercontent.com/88722294/224940492-5df09da7-7049-41b3-b32c-e69592d85d6a.png)
+[TODO - Update image]
 
 Select the new JDK as the default definition, save and close. 
-![Installed JREs after](https://user-images.githubusercontent.com/88722294/224943272-161dbbbf-7bc7-4112-a837-45d1da2c65fe.png)
+
+[TODO - Update image]
