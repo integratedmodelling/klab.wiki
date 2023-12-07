@@ -119,12 +119,12 @@ The project is ready to work with Java 11. The compiler compliance level con be 
 ## Modify the JRE definition for the project
 By default, Eclipse uses its own JRE, which causes some compatibility issues at the k.LAB projects. To modify the default JRE definition go to the "Preferences" menu. Then, "Java"->"Installed JREs".
 
-[TODO - Update image]
+![2023-12-07_827x575](https://github.com/integratedmodelling/klab/assets/178474/04c73ea9-6b86-48d9-8eef-4e20897a347a)
 
 In this screen, select "Add.." and include OpenJDK 17 (see the section about requirement) to the build path.
 
-[TODO - Update image]
+![2023-12-07_600x582](https://github.com/integratedmodelling/klab/assets/178474/8de03a98-bf4b-4569-9f02-9751bdffe205)
 
 Select the new JDK as the default definition, save and close. 
 
-[TODO - Update image]
+![2023-12-07_827x575-selected](https://github.com/integratedmodelling/klab/assets/178474/09ee7967-08a9-4241-b1b7-1228baee5595)
