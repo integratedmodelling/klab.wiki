@@ -42,7 +42,7 @@ $ git clone git@github.com:integratedmodelling/klab.git
 $ cd klab
 $ MAVEN_OPTS="-Xmx2g" ./mvnw clean install -DskipTests
 ```
-
+💡 Note: Change `./mvnw` for `mvnw.cmd` on Window systems
 
 
 ## Download Eclipse IDE
