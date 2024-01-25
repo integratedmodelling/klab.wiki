@@ -5,7 +5,6 @@ The strategy is to build the project via command line with Maven and then import
 # Requirements
 - OpenJDK 17 - You can download a copy of the JDK from: https://adoptium.net/temurin/releases/
 - Git - https://github.com/git-guides/install-git
-- Apache Maven - https://maven.apache.org/
 
 ## How to install Java
 Go to the [Eclipse Temurin](https://adoptium.net/temurin/releases/) and download the latest version for Java 17 (currently, 17.0.9).
@@ -32,32 +31,16 @@ Add `%JAVA_HOME%\bin` to the Path.
 
 Apply the changes. Check the Java version in the command line by running `java --version`.
 
-## How to install Maven 
-Go to the [Maven repository](https://maven.apache.org/download.cgi) and download the latest version for Maven (currently, 3.9.6).
-
-### For Linux systems
-Choose where you want to install Maven. For example to, `/usr/`.
-
-Extract the downloaded `.tar.gz` file (`tar xvf`) and move its content to that directory.
-
-Set `MAVEN_HOME` and update your `PATH` variable, e.g. by inserting the following lines in your .profile
-
-```
-MAVEN_HOME='/usr/apache-maven-3.9.5'
-PATH="$MAVEN_HOME/bin:$PATH"
-export PATH
-```
-
 # Installation steps
 
 ## Clone and build the project
 
-You need to install Java and Maven. Make sure `JAVA_HOME` and `MAVEN_HOME` environment variables are properly configured, and `$JAVA_HOME/bin` and `$MAVEN_HOME/bin` folders are part of your `PATH`
+You need to install Java and Maven. Make sure `JAVA_HOME` environment variable is properly configured, and `$JAVA_HOME/bin` is part of your `$PATH`
 
 ```
 $ git clone git@github.com:integratedmodelling/klab.git
 $ cd klab
-$ MAVEN_OPTS="-Xmx2g" mvn clean install -DskipTests
+$ MAVEN_OPTS="-Xmx2g" ./mvnw clean install -DskipTests
 ```
 
 
