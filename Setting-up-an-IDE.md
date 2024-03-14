@@ -7,7 +7,7 @@ The strategy is to build the project via command line with Maven and then import
 - Git - https://github.com/git-guides/install-git
 
 ## How to install Java
-Go to the [Eclipse Temurin](https://adoptium.net/temurin/releases/) and download the latest version for Java 17 (currently, 17.0.9).
+Go to the [Eclipse Temurin](https://adoptium.net/temurin/releases/?version=17) and download the latest version of Java 17 for your operative system (Linux, Windows, MacOS).
 
 ### For Linux systems
 Choose where do you want to install Java. For example, `/usr/java`.
