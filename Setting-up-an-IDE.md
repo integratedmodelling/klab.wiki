@@ -119,7 +119,6 @@ For our example, we’re using [lombok-1.18.32.jar](https://repo1.maven.org/mave
 
 Next, we can run the jar via java -jar command, and an installer UI will open. This tries to automatically detect all available Eclipse installations, but it’s also possible to specify the location manually.
 
+Once we’ve selected the installations, we press the Install/Update button:
 
-Once we’ve selected the installations, we press the Install/Update button
-
-After installing the plugin, we need to restart the IDE and ensure that Lombok is correctly configured. We can check this in the About dialog
+![image](https://github.com/integratedmodelling/klab/assets/113608304/21642eef-aae9-4c98-8022-c427b26d9703)
