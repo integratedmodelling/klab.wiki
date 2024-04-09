@@ -69,6 +69,19 @@ Go to menu option `Help` > `Eclipse Marketplace...` and search and install for t
 - Groovy Development Tools
 - Eclipse Nebula Incubation Widgets
 - Eclipse Nebula Stable Widgets
+- Lombok:
+
+    We need to get the Lombok jar first. The latest version is located on [Maven Central] 
+   (https://mvnrepository.com/artifact/org.projectlombok/lombok).
+
+    For our example, we’re using [lombok-1.18.32.jar](https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.32/lombok-1.18.32.jar).
+
+    Next, we can run the jar via java -jar command, and an installer UI will open. This tries to automatically detect all available Eclipse 
+    installations, but it’s also possible to specify the location manually.
+
+    Once we’ve selected the installations, we press the Install/Update button:
+
+    ![image](https://github.com/integratedmodelling/klab/assets/113608304/21642eef-aae9-4c98-8022-c427b26d9703)
 
 ## Import the project
 
@@ -111,14 +124,3 @@ In this screen, select "Add.." and include OpenJDK 17 (see the section about req
 Select the new JDK as the default definition, save and close. 
 
 ![2023-12-07_827x575-selected](https://github.com/integratedmodelling/klab/assets/178474/09ee7967-08a9-4241-b1b7-1228baee5595)
-
-## Install lombok plugin
-We need to get the Lombok jar first. The latest version is located on [Maven Central](https://mvnrepository.com/artifact/org.projectlombok/lombok).
-
-For our example, we’re using [lombok-1.18.32.jar](https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.32/lombok-1.18.32.jar).
-
-Next, we can run the jar via java -jar command, and an installer UI will open. This tries to automatically detect all available Eclipse installations, but it’s also possible to specify the location manually.
-
-Once we’ve selected the installations, we press the Install/Update button:
-
-![image](https://github.com/integratedmodelling/klab/assets/113608304/21642eef-aae9-4c98-8022-c427b26d9703)
