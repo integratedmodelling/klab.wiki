@@ -76,7 +76,10 @@ Go to menu option `Help` > `Eclipse Marketplace...` and search and install for t
 
     For our example, we’re using [lombok-1.18.32.jar](https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.32/lombok-1.18.32.jar).
 
-    Next, we can run the jar via java -jar command, and an installer UI will open. This tries to automatically detect all available Eclipse 
+    Next, we can run the jar via java -jar command, and an installer UI will open. 
+    `java -jar lombok-1.18.32.jar`
+
+    This tries to automatically detect all available Eclipse 
     installations, but it’s also possible to specify the location manually.
 
     Once we’ve selected the installations, we press the Install/Update button:
